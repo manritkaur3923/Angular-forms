@@ -1,0 +1,22 @@
+<h1>Template Driven Forms</h1>
+
+<form #userData="ngForm" (ngSubmit)="addUser(userData.value)">
+  <input type="text" name="username" placeholder="Enter Username..." ngModel />
+  <br />
+  <br />
+  <select name="gender" ngModel>
+    <option>Select Gender</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+  </select>
+  <br />
+  <br />
+  <input name="range" type="range" ngModel />
+  <br />
+  <br />
+  <textarea name="bio" ngModel></textarea>
+  <br />
+  <br />
+
+  <button>Submit</button>
+</form>

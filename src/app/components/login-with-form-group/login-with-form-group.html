@@ -1,0 +1,38 @@
+<h1>Login Form - Reactive form with FormGroup</h1>
+
+<div style="align-items: center; width: 100vw">
+  <form class="form" [formGroup]="loginForm" (ngSubmit)="handleLogin()" method="post">
+    <div>
+      <input type="text" placeholder="Enter Name" formControlName="name" />
+      @if (name?.hasError('required') && name?.touched) {
+        <span class="error">Name Field is required</span>
+      }
+      @if (name?.errors?.['maxlength']) {
+        <span class="error">Name should be <= 15 characters</span>
+      }
+    </div>
+    <br />
+    <div>
+      <input type="email" placeholder="Enter Email" formControlName="email" />
+      @if (email?.hasError('required') && email?.touched) {
+        <span class="error">Email field is required</span>
+      }
+      @if (email?.errors?.['email']) {
+        <span class="error">Email is not Valid</span>
+      }
+    </div>
+    <br />
+    <div>
+      <input type="password" placeholder="Enter Password" formControlName="password" />
+      @if (password?.hasError('required') && password?.touched) {
+        <span class="error">Password is required</span>
+      }
+      @if (password?.errors?.['minlength']) {
+        <span class="error">Password should be >= 5 characters</span>
+      }
+    </div>
+    <br />
+
+    <button [disabled]="loginForm.invalid" class="btn">Submit</button>
+  </form>
+</div>
